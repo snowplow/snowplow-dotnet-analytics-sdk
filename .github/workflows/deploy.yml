@@ -16,10 +16,10 @@ jobs:
       contents: write
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@55ec9447dda3d1cf6bd587150f3262f30ee10815 # v3.4.2
       with:
         dotnet-version: 6.0.x
 
@@ -38,7 +38,7 @@ jobs:
       run: dotnet pack Snowplow.Analytics/Snowplow.Analytics.csproj --no-restore --no-build -c Release --include-symbols -p:SymbolPackageFormat=snupkg -o .
 
     - name: Check nupkg version
-      uses: andstor/file-existence-action@v1
+      uses: andstor/file-existence-action@f02338908d150e00a4b8bebc2dad18bd9e5229b0 # v1.1.0
       with:
         files: "Snowplow.Analytics.${{ steps.version.outputs.TAG_VERSION }}.nupkg, Snowplow.Analytics.${{ steps.version.outputs.TAG_VERSION }}.snupkg"
         allow_failure: true
@@ -47,7 +47,7 @@ jobs:
       run: dotnet nuget push *.nupkg -s https://api.nuget.org/v3/index.json -k ${{secrets.NUGET_API_KEY}}
 
     - name: Release on GitHub
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v0.1.15
       with:
         name: Version ${{ steps.version.outputs.TAG_VERSION }}
         prerelease: ${{ contains(steps.version.outputs.TAG_VERSION, '-') }}
